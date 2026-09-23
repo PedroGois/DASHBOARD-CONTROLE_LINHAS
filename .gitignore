@@ -11,8 +11,8 @@ data/saidas/**
 !data/saidas/**/.gitkeep
 
 # Dados reais do dashboard e cópias temporárias
-dashboard/dados/
-dashboard/dados-ficticios/
+!dashboard/dados/
+!dashboard/dados-ficticios/
 
 # Python e ferramentas locais
 __pycache__/
