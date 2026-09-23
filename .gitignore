@@ -1,0 +1,30 @@
+# Credenciais e configuração local
+config/.env
+config/.env.*
+!config/.env.example
+
+# Dados operacionais e resultados locais
+data/entrada/
+data/saidas/**
+!data/saidas/
+!data/saidas/.gitkeep
+!data/saidas/**/.gitkeep
+
+# Dados reais do dashboard e cópias temporárias
+dashboard/dados/
+dashboard/dados-ficticios/
+
+# Python e ferramentas locais
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+venv/
+env/
+
+# IDE e temporários
+.vscode/
+.idea/
+*.sw[op]
+*.tmp
+~$*
