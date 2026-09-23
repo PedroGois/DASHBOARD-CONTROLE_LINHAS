@@ -1,5 +1,5 @@
 window.DADOS_TELEFONIA = {
-  "gerado_em": "22/09/2026 às 13:25",
+  "gerado_em": "23/09/2026 às 09:35",
   "total_registros": 2123,
   "competencias": [
     "2026-08",
@@ -17,16 +17,7 @@ window.DADOS_TELEFONIA = {
     "2026-10",
     "2026-11"
   ],
-  "validacoes": [
-    {
-      "tipo": "aviso",
-      "mensagem": "Competências somente em Planos: 2026-08"
-    },
-    {
-      "tipo": "aviso",
-      "mensagem": "Competências somente em Parcelamentos: 2026-11"
-    }
-  ],
+  "validacoes": [],
   "dados": [
     {
       "competencia": "2026-08",

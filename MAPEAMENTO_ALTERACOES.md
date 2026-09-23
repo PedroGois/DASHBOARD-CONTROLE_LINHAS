@@ -71,6 +71,85 @@ Adicionar também logs de execução, resultado da importação, quantidade de r
 | Média | Criar `data/amostras/` com planilhas fictícias e um comando de demonstração. | Onboarding fácil para o dev. |
 | Média | Emitir resumo estruturado de cada execução em JSON. | Integração mais fácil com o app futuro. |
 
+## Ajuste mapeado — alerta de competências entre Planos e Parcelamentos
+
+### Diagnóstico
+
+O alerta atual mostra:
+
+```text
+Competências somente em Planos: 2026-08
+Competências somente em Parcelamentos: 2026-11
+```
+
+Não há evidência de ausência de dados. A base gerada contém Planos em `2026-08`, `2026-09` e `2026-10`, enquanto Parcelamentos contém `2026-09`, `2026-10` e `2026-11`. O deslocamento é sistemático de um mês.
+
+A causa está em `src/gerar_dashboard.py`: a função `carregar_parcelamentos` grava a competência exibida com um mês a mais que o campo `PERIODO` da planilha. A função usada para isso se chama `avancar_competencia`; o próprio comentário do código informa que o fechamento de Parcelamentos é tratado no mês seguinte.
+
+### Decisão necessária
+
+Antes de alterar o código, confirmar com Financeiro/Telefonia qual regra é correta:
+
+| Se a regra de negócio for… | Ajuste correto |
+| --- | --- |
+| A parcela de um período deve compor o fechamento do **mês seguinte**. | Manter o deslocamento; ajustar somente a validação para não sinalizar esse efeito esperado como falha. **Recomendado conforme o código atual.** |
+| A parcela deve aparecer no **mesmo mês** informado em `PERIODO`. | Remover o deslocamento de um mês na geração dos Parcelamentos. Isso muda os totais por competência e precisa de validação financeira. |
+
+### Implementação manual recomendada: manter o mês seguinte e corrigir o alerta
+
+Arquivo: `src/gerar_dashboard.py`.
+
+1. Localizar a função `validar_dados`.
+2. Localizar estas linhas no início da função:
+
+   ```python
+   competencias_linhas = {str(item["competencia"]) for item in dados}
+   competencias_parcelas = {str(item["competencia"]) for item in parcelamentos}
+   somente_linhas = sorted(competencias_linhas - competencias_parcelas)
+   somente_parcelas = sorted(competencias_parcelas - competencias_linhas)
+   ```
+
+3. Substituir pelo bloco abaixo. Ele compara Planos com o `PERIODO` original de Parcelamentos, preservando a competência deslocada que o dashboard exibe e calcula:
+
+   ```python
+   competencias_linhas = {str(item["competencia"]) for item in dados}
+   competencias_parcelas_origem = {
+       str(item.get("periodoOrigem") or item["competencia"])
+       for item in parcelamentos
+   }
+   somente_linhas = sorted(competencias_linhas - competencias_parcelas_origem)
+   somente_parcelas = sorted(competencias_parcelas_origem - competencias_linhas)
+   ```
+
+4. Não é necessário alterar as mensagens: elas usam `somente_linhas` e `somente_parcelas`, que já foram recalculadas pelo bloco novo. Se desejar, altere apenas o texto para explicitar “competência de origem”.
+5. Gerar novamente o dashboard pelo menu, opção **1 — Atualizar dados e dashboard**.
+6. Confirmar no arquivo `dashboard/dados/dados_dashboard.json` que `competencias_linhas` e os `periodoOrigem` de Parcelamentos têm o mesmo intervalo. O alerta de agosto/novembro não deve mais aparecer.
+
+### Alternativa: exibir Parcelamentos no mesmo mês de origem
+
+Arquivo: `src/gerar_dashboard.py`, função `carregar_parcelamentos`.
+
+Localizar:
+
+```python
+"competencia": avancar_competencia(periodo_origem),
+```
+
+Trocar por:
+
+```python
+"competencia": periodo_origem,
+```
+
+Depois, gerar o dashboard e validar os valores de agosto, setembro e outubro com o responsável financeiro. Não aplicar esta alternativa apenas para “sumir com o alerta”: ela altera a competência financeira apresentada no painel.
+
+### Critérios de aceite
+
+- O alerta não aparece quando a única diferença é o deslocamento mensal esperado.
+- As competências selecionáveis continuam mostrando o período financeiro definido pela regra aprovada.
+- A comparação de custo mensal é feita somente quando há base equivalente para os dois componentes.
+- Uma falta real de mês em Planos ou no `PERIODO` de origem de Parcelamentos continua sendo alertada.
+
 ## Estratégia para Git privado e dados
 
 O repositório privado protege o acesso, mas não transforma dados pessoais em dados seguros: qualquer pessoa com acesso pode clonar todo o histórico, inclusive versões apagadas depois. Por isso, a opção recomendada é manter no Git apenas código, documentação e amostras anonimizadas.

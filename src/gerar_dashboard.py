@@ -361,9 +361,15 @@ def validar_dados(dados: list[dict[str, object]], parcelamentos: list[dict[str, 
     """Produz alertas acionáveis sem impedir a publicação do dashboard."""
     alertas = []
     competencias_linhas = {str(item["competencia"]) for item in dados}
-    competencias_parcelas = {str(item["competencia"]) for item in parcelamentos}
-    somente_linhas = sorted(competencias_linhas - competencias_parcelas)
-    somente_parcelas = sorted(competencias_parcelas - competencias_linhas)
+    # Parcelamentos é exibido no mês seguinte ao PERIODO de origem. Para
+    # validar cobertura da base, a referência comparável é o período de
+    # origem, não a competência financeira exibida no dashboard.
+    competencias_parcelas_origem = {
+        str(item.get("periodoOrigem") or item["competencia"])
+        for item in parcelamentos
+    }
+    somente_linhas = sorted(competencias_linhas - competencias_parcelas_origem)
+    somente_parcelas = sorted(competencias_parcelas_origem - competencias_linhas)
     if somente_linhas:
         alertas.append({"tipo": "aviso", "mensagem": "Competências somente em Planos: " + ", ".join(somente_linhas)})
     if somente_parcelas:
