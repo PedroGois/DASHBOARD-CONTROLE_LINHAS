@@ -1,5 +1,5 @@
 window.DADOS_TELEFONIA = {
-  "gerado_em": "23/09/2026 às 09:35",
+  "gerado_em": "23/09/2026 às 16:54",
   "total_registros": 2123,
   "competencias": [
     "2026-08",
@@ -400,7 +400,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "56959383846",
       "codCdc": "2032",
       "cdc": "OFICINA SUZANO LPTA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -412,7 +412,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "00220350108",
       "codCdc": "32301",
       "cdc": "C07 - SUZANO MANUTENCAO TRES LAGOAS",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -1600,7 +1600,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "04813444113",
       "codCdc": "41201",
       "cdc": "C05 - BRACELL DUARTINA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -1828,7 +1828,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "46038554866",
       "codCdc": "10",
       "cdc": "RECURSOS HUMANOS",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -4432,7 +4432,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "06267430103",
       "codCdc": "32200",
       "cdc": "GESTAO OP AGUA CLARA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -4876,7 +4876,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "23606373805",
       "codCdc": "11",
       "cdc": "CONTROLADORIA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -8884,7 +8884,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "56959383846",
       "codCdc": "2032",
       "cdc": "OFICINA SUZANO LPTA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -8896,7 +8896,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "00220350108",
       "codCdc": "32301",
       "cdc": "C07 - SUZANO MANUTENCAO TRES LAGOAS",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -10084,7 +10084,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "04813444113",
       "codCdc": "41201",
       "cdc": "C05 - BRACELL DUARTINA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -10312,7 +10312,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "46038554866",
       "codCdc": "10",
       "cdc": "RECURSOS HUMANOS",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -12916,7 +12916,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "06267430103",
       "codCdc": "32200",
       "cdc": "GESTAO OP AGUA CLARA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -17170,6 +17170,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15991359471",
+      "chapaCpf": "FAMILIA",
+      "nome": "Jose Carlos De Almeida",
+      "cpf": "04322748805",
+      "codCdc": "91006",
+      "cdc": "DIRETORIA EXECUTIVA",
+      "status": "ATIVA",
+      "valor": 149.98
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15991359482",
       "chapaCpf": "00051797341",
       "nome": "Bruno Prates",
@@ -17206,6 +17218,54 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15991681247",
+      "chapaCpf": "FAMILIA",
+      "nome": "Fernando Valvassori De Almeida",
+      "cpf": "22816746810",
+      "codCdc": "91006",
+      "cdc": "DIRETORIA EXECUTIVA",
+      "status": "ATIVA",
+      "valor": 190.55
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15991688159",
+      "chapaCpf": "FAMILIA",
+      "nome": "Irineia Aparecida Valvassori De Almeida",
+      "cpf": "",
+      "codCdc": "91006",
+      "cdc": "DIRETORIA EXECUTIVA",
+      "status": "ATIVA",
+      "valor": 149.98
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15991688264",
+      "chapaCpf": "FAMILIA",
+      "nome": "Thais Murat Nalesso De Almeida",
+      "cpf": "38297810836",
+      "codCdc": "91006",
+      "cdc": "DIRETORIA EXECUTIVA",
+      "status": "ATIVA",
+      "valor": 149.98
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15991732588",
+      "chapaCpf": "FAMILIA",
+      "nome": "Paula De Souza Prudente",
+      "cpf": "35156439829",
+      "codCdc": "91006",
+      "cdc": "DIRETORIA EXECUTIVA",
+      "status": "ATIVA",
+      "valor": 149.98
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15991832521",
       "chapaCpf": "00059284766",
       "nome": "Antonio Paulo Monteiro",
@@ -17226,6 +17286,18 @@ window.DADOS_TELEFONIA = {
       "cdc": "GESTAO OP SP1",
       "status": "ATIVA",
       "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15991837586",
+      "chapaCpf": "FAMILIA",
+      "nome": "Felipe Valvassori De Almeida",
+      "cpf": "",
+      "codCdc": "91006",
+      "cdc": "DIRETORIA EXECUTIVA",
+      "status": "ATIVA",
+      "valor": 149.98
     },
     {
       "competencia": "2026-10",
@@ -17296,7 +17368,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "56959383846",
       "codCdc": "2032",
       "cdc": "OFICINA SUZANO LPTA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -17308,7 +17380,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "00220350108",
       "codCdc": "32301",
       "cdc": "C07 - SUZANO MANUTENCAO TRES LAGOAS",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -17534,8 +17606,8 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "FORA SIGO",
       "nome": "Isabelli Aparecida de Oliveira",
       "cpf": "",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
+      "codCdc": "41800",
+      "cdc": "GESTAO OP EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 39.59
     },
@@ -17746,6 +17818,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15996138921",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15996142711",
       "chapaCpf": "010212447",
       "nome": "MARCOS ROBERTO DE ALMEIDA",
@@ -17813,18 +17897,6 @@ window.DADOS_TELEFONIA = {
       "codCdc": "41501",
       "cdc": "C03 - BRACELL ITATINGA",
       "status": "ATIVA",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15996138921",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
       "valor": 39.59
     },
     {
@@ -18034,6 +18106,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15996252898",
+      "chapaCpf": "FAMILIA",
+      "nome": "Filha Felipe",
+      "cpf": "",
+      "codCdc": "91006",
+      "cdc": "DIRETORIA EXECUTIVA",
+      "status": "ATIVA",
+      "valor": 149.98
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15996254505",
       "chapaCpf": "010320806",
       "nome": "WESLEY CRISTIANO DE SOUZA",
@@ -18059,11 +18143,11 @@ window.DADOS_TELEFONIA = {
       "competencia": "2026-10",
       "operadora": "VIVO",
       "linha": "15996259132",
-      "chapaCpf": "010321811",
-      "nome": "LUIS ANTONIO CASTILLO PACHECO",
-      "cpf": "90039477835",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
+      "chapaCpf": "",
+      "nome": "FERNANDO BUENO DE OLIVEIRA",
+      "cpf": "",
+      "codCdc": "41800",
+      "cdc": "GESTAO OP EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 39.59
     },
@@ -18227,12 +18311,12 @@ window.DADOS_TELEFONIA = {
       "competencia": "2026-10",
       "operadora": "VIVO",
       "linha": "15996354249",
-      "chapaCpf": "010322790",
-      "nome": "CLEBERSON FRANCISCO GOMES",
+      "chapaCpf": "",
+      "nome": "EM ESTOQUE",
       "cpf": "",
-      "codCdc": "41301",
-      "cdc": "C05 - SUZANO LENCOIS PAULISTA",
-      "status": "ATIVA",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
       "valor": 39.59
     },
     {
@@ -18454,6 +18538,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15996465094",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15996472257",
       "chapaCpf": "010211469",
       "nome": "RODRIGO FERNANDO DE QUEIROZ",
@@ -18472,7 +18568,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "04813444113",
       "codCdc": "41201",
       "cdc": "C05 - BRACELL DUARTINA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -18518,8 +18614,8 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "010318697",
       "nome": "LEONARDO FELIPE SARAIVA DE MELO",
       "cpf": "43356161806",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
+      "codCdc": "41801",
+      "cdc": "C25 - EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 39.59
     },
@@ -18533,18 +18629,6 @@ window.DADOS_TELEFONIA = {
       "codCdc": "2147",
       "cdc": "SSMA SP1",
       "status": "ATIVA",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15996677822",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
       "valor": 39.59
     },
     {
@@ -18712,7 +18796,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "46038554866",
       "codCdc": "10",
       "cdc": "RECURSOS HUMANOS",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -18734,8 +18818,8 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "010323086",
       "nome": "MARIA CLARA LOPES VICENTE",
       "cpf": "44370523826",
-      "codCdc": "41500",
-      "cdc": "GESTAO OP BRACELL ITATINGA",
+      "codCdc": "41800",
+      "cdc": "GESTAO OP EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 39.59
     },
@@ -18982,6 +19066,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15996664064",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15996664188",
       "chapaCpf": "410101247",
       "nome": "ADAOZINHO FILHO STUDIER DA FONTOURA",
@@ -19066,7 +19162,7 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
-      "linha": "15998060535",
+      "linha": "15996677822",
       "chapaCpf": "EM ESTOQUE",
       "nome": "EM ESTOQUE",
       "cpf": "",
@@ -19157,18 +19253,6 @@ window.DADOS_TELEFONIA = {
       "codCdc": "42401",
       "cdc": "C02 - SUZANO SMA",
       "status": "ATIVA",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998089463",
-      "chapaCpf": "",
-      "nome": "CEL0221",
-      "cpf": "",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
-      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -19282,6 +19366,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15996794273",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15996797731",
       "chapaCpf": "FROTA",
       "nome": "TRA0517",
@@ -19366,24 +19462,12 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
-      "linha": "15998108741",
-      "chapaCpf": "",
-      "nome": "CEL0222",
-      "cpf": "",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
       "linha": "15996845678",
       "chapaCpf": "010319028",
       "nome": "ADRIELI DOMINGUES DE OLIVEIRA",
       "cpf": "47891729883",
-      "codCdc": "41600",
-      "cdc": "GESTAO OP EUCATEX ITATINGA",
+      "codCdc": "41800",
+      "cdc": "GESTAO OP EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 39.59
     },
@@ -19750,6 +19834,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15997028413",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15997044178",
       "chapaCpf": "FROTA",
       "nome": "TCK8I26",
@@ -19834,18 +19930,6 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
-      "linha": "15998231329",
-      "chapaCpf": "",
-      "nome": "CEL0223",
-      "cpf": "",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
       "linha": "15997079218",
       "chapaCpf": "010317287",
       "nome": "LYANDRA GABRIELE MUNHOZ",
@@ -19913,6 +19997,18 @@ window.DADOS_TELEFONIA = {
       "codCdc": "42501",
       "cdc": "C02 - BRACELL CBO",
       "status": "ATIVA",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15997100579",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -19997,18 +20093,6 @@ window.DADOS_TELEFONIA = {
       "codCdc": "12",
       "cdc": "SUPRIMENTOS E FROTAS",
       "status": "ATIVA",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998358217",
-      "chapaCpf": "",
-      "nome": "CEL0224",
-      "cpf": "",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
-      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -20302,6 +20386,30 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15997320135",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15997339049",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15997340632",
       "chapaCpf": "010221448",
       "nome": "GABRIELE MARIA MASSARANI",
@@ -20382,30 +20490,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "GESTAO OP SMA",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981710645",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 37.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981710647",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 37.59
     },
     {
       "competencia": "2026-10",
@@ -20794,6 +20878,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15997628102",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15997631656",
       "chapaCpf": "010207174",
       "nome": "MARCOS ROBERTO DE OLIVEIRA",
@@ -20870,22 +20966,10 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "010313720",
       "nome": "EURIPEDES CARLOS RODRIGUES",
       "cpf": "07178692880",
-      "codCdc": "2035",
+      "codCdc": "2036",
       "cdc": "OFICINA EUCATEX ITATINGA",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981710658",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 37.59
     },
     {
       "competencia": "2026-10",
@@ -21010,6 +21094,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15997845208",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15997845615",
       "chapaCpf": "FORA SIGO",
       "nome": "Josiel Da Silva Guimaraes",
@@ -21041,6 +21137,18 @@ window.DADOS_TELEFONIA = {
       "codCdc": "11",
       "cdc": "CONTROLADORIA",
       "status": "ATIVA",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15997881005",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -21093,18 +21201,6 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981740808",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 40.9
-    },
-    {
-      "competencia": "2026-10",
       "operadora": "VIVO",
       "linha": "15997899845",
       "chapaCpf": "FROTA",
@@ -21138,18 +21234,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "GESTAO DESENVOLVIMENTO OPERACIONAL",
       "status": "ATIVA",
       "valor": 49.13
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981750023",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 40.37
     },
     {
       "competencia": "2026-10",
@@ -21262,6 +21346,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15997972661",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15997984609",
       "chapaCpf": "210103379",
       "nome": "RODRIGO FERREIRA DE CARVALHO",
@@ -21304,7 +21400,7 @@ window.DADOS_TELEFONIA = {
       "cpf": "06267430103",
       "codCdc": "32200",
       "cdc": "GESTAO OP AGUA CLARA",
-      "status": "ATIVA",
+      "status": "DESLIGADO",
       "valor": 39.59
     },
     {
@@ -21342,18 +21438,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "C02 - SUZANO CBO",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981840078",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 38.0
     },
     {
       "competencia": "2026-10",
@@ -21458,8 +21542,8 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "010319891",
       "nome": "JORGE VITOR DE SOUZA WERNECH",
       "cpf": "38559622861",
-      "codCdc": "41300",
-      "cdc": "GESTAO OP SUZANO LPTA",
+      "codCdc": "41800",
+      "cdc": "GESTAO OP EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 39.59
     },
@@ -21485,6 +21569,18 @@ window.DADOS_TELEFONIA = {
       "codCdc": "32201",
       "cdc": "C01 - SUZANO MANUTENCAO AGUA CLARA",
       "status": "ATIVA",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15998060535",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
       "valor": 39.59
     },
     {
@@ -21550,6 +21646,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15998089463",
+      "chapaCpf": "",
+      "nome": "CEL0221",
+      "cpf": "",
+      "codCdc": "41601",
+      "cdc": "C03 - EUCATEX ITATINGA",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15998105077",
       "chapaCpf": "010207174",
       "nome": "MARCOS ROBERTO DE OLIVEIRA",
@@ -21573,15 +21681,15 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981910053",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
+      "operadora": "VIVO",
+      "linha": "15998108741",
+      "chapaCpf": "",
+      "nome": "CEL0222",
       "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 36.5
+      "codCdc": "41601",
+      "cdc": "C03 - EUCATEX ITATINGA",
+      "status": "VERIFICAR",
+      "valor": 39.59
     },
     {
       "competencia": "2026-10",
@@ -21645,18 +21753,6 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981471527",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 32.0
-    },
-    {
-      "competencia": "2026-10",
       "operadora": "VIVO",
       "linha": "15998149036",
       "chapaCpf": "010320883",
@@ -21678,18 +21774,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "QUALIDADE SP3",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981910088",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 36.5
     },
     {
       "competencia": "2026-10",
@@ -21761,6 +21845,18 @@ window.DADOS_TELEFONIA = {
       "codCdc": "2001",
       "cdc": "OFICINA MATRIZ",
       "status": "ATIVA",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15998201339",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -21849,18 +21945,6 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981471664",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 32.0
-    },
-    {
-      "competencia": "2026-10",
       "operadora": "VIVO",
       "linha": "15998229309",
       "chapaCpf": "010621675",
@@ -21905,6 +21989,18 @@ window.DADOS_TELEFONIA = {
       "codCdc": "32200",
       "cdc": "GESTAO OP AGUA CLARA",
       "status": "ATIVA",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15998231329",
+      "chapaCpf": "",
+      "nome": "CEL0223",
+      "cpf": "",
+      "codCdc": "41601",
+      "cdc": "C03 - EUCATEX ITATINGA",
+      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -21990,18 +22086,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "C02 - SUZANO CBO",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981910102",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 36.5
     },
     {
       "competencia": "2026-10",
@@ -22226,9 +22310,21 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "010212424",
       "nome": "JULIANO TADEU ROCHA DO PRADO",
       "cpf": "35307036809",
-      "codCdc": "2035",
+      "codCdc": "2036",
       "cdc": "OFICINA EUCATEX ITATINGA",
       "status": "ATIVA",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15998339691",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -22294,6 +22390,30 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15998358217",
+      "chapaCpf": "",
+      "nome": "CEL0224",
+      "cpf": "",
+      "codCdc": "41601",
+      "cdc": "C03 - EUCATEX ITATINGA",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15998361119",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15998363784",
       "chapaCpf": "FROTA",
       "nome": "TRA0390",
@@ -22317,15 +22437,15 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981472114",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
+      "operadora": "VIVO",
+      "linha": "15998374765",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
       "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 32.0
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 49.13
     },
     {
       "competencia": "2026-10",
@@ -22389,30 +22509,6 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981472251",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 32.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981472334",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 32.0
-    },
-    {
-      "competencia": "2026-10",
       "operadora": "VIVO",
       "linha": "15998412725",
       "chapaCpf": "410101051",
@@ -22426,6 +22522,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15998415981",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15998427158",
       "chapaCpf": "010320805",
       "nome": "MATHEUS TORRES DE OLIVEIRA",
@@ -22434,18 +22542,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "OFICINA DUARTINA",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "16982220075",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 41.27
     },
     {
       "competencia": "2026-10",
@@ -22478,8 +22574,8 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "51367978000127",
       "nome": "Carlos Junior",
       "cpf": "51367978000127",
-      "codCdc": "41300",
-      "cdc": "GESTAO OP SUZANO LPTA",
+      "codCdc": "41800",
+      "cdc": "GESTAO OP EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 39.59
     },
@@ -22521,18 +22617,6 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981520045",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
       "operadora": "VIVO",
       "linha": "15998468045",
       "chapaCpf": "010322392",
@@ -22541,6 +22625,18 @@ window.DADOS_TELEFONIA = {
       "codCdc": "41300",
       "cdc": "GESTAO OP SUZANO LPTA",
       "status": "ATIVA",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15998471357",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -22626,18 +22722,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "OFICINA TRES LAGOAS",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "16982220076",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 41.27
     },
     {
       "competencia": "2026-10",
@@ -22750,6 +22834,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "15998578541",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "15998587185",
       "chapaCpf": "210106493",
       "nome": "PEDRO ANJOS DOS SANTOS",
@@ -22757,6 +22853,18 @@ window.DADOS_TELEFONIA = {
       "codCdc": "32301",
       "cdc": "C07 - SUZANO MANUTENCAO TRES LAGOAS",
       "status": "ATIVA",
+      "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "15998590627",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
       "valor": 39.59
     },
     {
@@ -22833,18 +22941,6 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981030027",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "CANCELAR",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 48.24
-    },
-    {
-      "competencia": "2026-10",
       "operadora": "VIVO",
       "linha": "51980182866",
       "chapaCpf": "410101509",
@@ -22854,18 +22950,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "SSMA RS",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981580161",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 38.2
     },
     {
       "competencia": "2026-10",
@@ -22886,8 +22970,8 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "010322824",
       "nome": "MARCOS DOMINGUES DE OLIVEIRA",
       "cpf": "",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
+      "codCdc": "41801",
+      "cdc": "C25 - EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 39.59
     },
@@ -23398,6 +23482,18 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "VIVO",
+      "linha": "67998256164",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 60.04
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
       "linha": "67998273887",
       "chapaCpf": "210102786",
       "nome": "SEBASTIAO DE SOUZA FERREIRA",
@@ -23478,18 +23574,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "GESTAO MANUTENCAO",
       "status": "ATIVA",
       "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981271669",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 39.24
     },
     {
       "competencia": "2026-10",
@@ -23690,8 +23774,8 @@ window.DADOS_TELEFONIA = {
       "chapaCpf": "010312917",
       "nome": "SERGIO NASCIMENTO SILVA",
       "cpf": "03832020519",
-      "codCdc": "41601",
-      "cdc": "C03 - EUCATEX ITATINGA",
+      "codCdc": "41801",
+      "cdc": "C25 - EUCATEX ITATINGA MECANIZADA",
       "status": "ATIVA",
       "valor": 54.63
     },
@@ -23706,6 +23790,18 @@ window.DADOS_TELEFONIA = {
       "cdc": "C07 - SUZANO MANUTENCAO TRES LAGOAS",
       "status": "ATIVA",
       "valor": 39.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "VIVO",
+      "linha": "67999572782",
+      "chapaCpf": "",
+      "nome": "NOVA MUTUM",
+      "cpf": "",
+      "codCdc": "34201",
+      "cdc": "C21 - INPASA NOVA MUTUM",
+      "status": "VERIFICAR",
+      "valor": 54.63
     },
     {
       "competencia": "2026-10",
@@ -23781,102 +23877,6 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15991359471",
-      "chapaCpf": "FAMILIA",
-      "nome": "Jose Carlos De Almeida",
-      "cpf": "04322748805",
-      "codCdc": "91006",
-      "cdc": "DIRETORIA EXECUTIVA",
-      "status": "ATIVA",
-      "valor": 149.98
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981303940",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15991681247",
-      "chapaCpf": "FAMILIA",
-      "nome": "Fernando Valvassori De Almeida",
-      "cpf": "22816746810",
-      "codCdc": "91006",
-      "cdc": "DIRETORIA EXECUTIVA",
-      "status": "ATIVA",
-      "valor": 190.55
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15991688159",
-      "chapaCpf": "FAMILIA",
-      "nome": "Irineia Aparecida Valvassori De Almeida",
-      "cpf": "",
-      "codCdc": "91006",
-      "cdc": "DIRETORIA EXECUTIVA",
-      "status": "ATIVA",
-      "valor": 149.98
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15991688264",
-      "chapaCpf": "FAMILIA",
-      "nome": "Thais Murat Nalesso De Almeida",
-      "cpf": "38297810836",
-      "codCdc": "91006",
-      "cdc": "DIRETORIA EXECUTIVA",
-      "status": "ATIVA",
-      "valor": 149.98
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15991732588",
-      "chapaCpf": "FAMILIA",
-      "nome": "Paula De Souza Prudente",
-      "cpf": "35156439829",
-      "codCdc": "91006",
-      "cdc": "DIRETORIA EXECUTIVA",
-      "status": "ATIVA",
-      "valor": 149.98
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15991837586",
-      "chapaCpf": "FAMILIA",
-      "nome": "Felipe Valvassori De Almeida",
-      "cpf": "",
-      "codCdc": "91006",
-      "cdc": "DIRETORIA EXECUTIVA",
-      "status": "ATIVA",
-      "valor": 149.98
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15996252898",
-      "chapaCpf": "FAMILIA",
-      "nome": "Filha Felipe",
-      "cpf": "",
-      "codCdc": "91006",
-      "cdc": "DIRETORIA EXECUTIVA",
-      "status": "ATIVA",
-      "valor": 149.98
-    },
-    {
-      "competencia": "2026-10",
       "operadora": "TIM",
       "linha": "15981267443",
       "chapaCpf": "210102792",
@@ -23902,26 +23902,26 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632294",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981710645",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 37.59
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632296",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981710647",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 37.59
     },
     {
       "competencia": "2026-10",
@@ -23938,14 +23938,14 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632303",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981710658",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 37.59
     },
     {
       "competencia": "2026-10",
@@ -23962,14 +23962,14 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632304",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
+      "linha": "15981740808",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 40.9
     },
     {
       "competencia": "2026-10",
@@ -23998,38 +23998,38 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632315",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981750023",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 40.37
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632319",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981840078",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 38.0
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632330",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981910053",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 36.5
     },
     {
       "competencia": "2026-10",
@@ -24070,26 +24070,26 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632349",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981471527",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 32.0
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981306953",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981910088",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 38.13
+      "valor": 36.5
     },
     {
       "competencia": "2026-10",
@@ -24118,14 +24118,14 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632353",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981471664",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 32.0
     },
     {
       "competencia": "2026-10",
@@ -24142,26 +24142,26 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632360",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981910102",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 36.5
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632364",
+      "linha": "15981472114",
       "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 32.0
     },
     {
       "competencia": "2026-10",
@@ -24190,20 +24190,20 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632366",
+      "linha": "15981472251",
       "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 39.24
+      "valor": 32.0
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981470083",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981472334",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
@@ -24262,14 +24262,14 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632377",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
+      "linha": "16982220075",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 37.6
+      "valor": 41.27
     },
     {
       "competencia": "2026-10",
@@ -24286,38 +24286,38 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981470563",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981520045",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 32.0
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981471567",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "16982220076",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 32.0
+      "valor": 41.27
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981471983",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
+      "linha": "15981030027",
+      "chapaCpf": "CANCELAR",
+      "nome": "CANCELAR",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 32.0
+      "valor": 48.24
     },
     {
       "competencia": "2026-10",
@@ -24418,14 +24418,14 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981472505",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981580161",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 32.0
+      "valor": 38.2
     },
     {
       "competencia": "2026-10",
@@ -24442,26 +24442,26 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981520212",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981632304",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 35.0
+      "valor": 39.24
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981820216",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981632364",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 35.0
+      "valor": 39.24
     },
     {
       "competencia": "2026-10",
@@ -24502,67 +24502,55 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981531394",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981632366",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 35.0
+      "valor": 39.24
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981820457",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981632377",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 35.0
+      "valor": 37.6
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981571852",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981841366",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 35.0
+      "valor": 44.5
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981580169",
-      "chapaCpf": "EM ESTOQUE",
+      "linha": "15981840291",
+      "chapaCpf": "-",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 38.2
+      "valor": 38.0
     },
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981580173",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 38.2
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981632351",
+      "linha": "15981271669",
       "chapaCpf": "EM ESTOQUE",
       "nome": "EM ESTOQUE",
       "cpf": "",
@@ -24570,6 +24558,18 @@ window.DADOS_TELEFONIA = {
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
       "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981303940",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
@@ -24586,14 +24586,14 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981841366",
-      "chapaCpf": "-",
+      "linha": "15981632294",
+      "chapaCpf": "EM ESTOQUE",
       "nome": "EM ESTOQUE",
       "cpf": "",
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
-      "valor": 44.5
+      "valor": 39.24
     },
     {
       "competencia": "2026-10",
@@ -24646,6 +24646,414 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
+      "linha": "15981632296",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632303",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632315",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632319",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632330",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632365",
+      "chapaCpf": "010211469",
+      "nome": "RODRIGO FERNANDO DE QUEIROZ",
+      "cpf": "",
+      "codCdc": "42501",
+      "cdc": "C02 - BRACELL CBO",
+      "status": "ATIVA",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632349",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981306953",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 38.13
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632376",
+      "chapaCpf": "701000166",
+      "nome": "EVERSON DOS SANTOS DIONIZIO",
+      "cpf": "",
+      "codCdc": "51201",
+      "cdc": "C12 - KLABIN IBAITI",
+      "status": "ATIVA",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632353",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981700294",
+      "chapaCpf": "701003025",
+      "nome": "GESSICA ROBERTA DE LIMA",
+      "cpf": "",
+      "codCdc": "52400",
+      "cdc": "GESTAO OP JAGUARIAIVA",
+      "status": "ATIVA",
+      "valor": 38.02
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981700305",
+      "chapaCpf": "",
+      "nome": "ANDRESSA SOUZA SALUSTIANO",
+      "cpf": "06994071928",
+      "codCdc": "14",
+      "cdc": "FINANCAS",
+      "status": "ATIVA",
+      "valor": 38.02
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981700314",
+      "chapaCpf": "",
+      "nome": "ARLINDO LUCAS CAMARGO",
+      "cpf": "23461488810",
+      "codCdc": "41300",
+      "cdc": "GESTAO OP SUZANO LPTA",
+      "status": "ATIVA",
+      "valor": 38.02
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632360",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981470083",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 32.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981710657",
+      "chapaCpf": "701002450",
+      "nome": "TAYNARA TAMIE AOYAGUI",
+      "cpf": "09509834971",
+      "codCdc": "12",
+      "cdc": "SUPRIMENTOS E FROTAS",
+      "status": "ATIVA",
+      "valor": 37.59
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981470563",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 32.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981471567",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 32.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981471983",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 32.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981472505",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 32.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981520212",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981820216",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981531394",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981820457",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981820461",
+      "chapaCpf": "701003613",
+      "nome": "EDILAINE SILVA DO PARAIZO",
+      "cpf": "",
+      "codCdc": "51200",
+      "cdc": "GESTAO OP IBAITI",
+      "status": "ATIVA",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981820464",
+      "chapaCpf": "",
+      "nome": "Ana Maria Favoretto",
+      "cpf": "",
+      "codCdc": "10",
+      "cdc": "RECURSOS HUMANOS",
+      "status": "VERIFICAR",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981571852",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981840257",
+      "chapaCpf": "",
+      "nome": "VINICIUS PLIXO CORREA",
+      "cpf": "38219223898",
+      "codCdc": "51200",
+      "cdc": "GESTAO OP IBAITI",
+      "status": "ATIVA",
+      "valor": 38.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981840258",
+      "chapaCpf": "",
+      "nome": "ISAEL PINTO DE FRANCA",
+      "cpf": "32918599875",
+      "codCdc": "52301",
+      "cdc": "C16 - KLABIN ITAPIRAPUA",
+      "status": "ATIVA",
+      "valor": 38.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981580169",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 38.2
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981840296",
+      "chapaCpf": "",
+      "nome": "LEANDRO DE AZEVEDO VIEIRA",
+      "cpf": "08225814932",
+      "codCdc": "51201",
+      "cdc": "C12 - KLABIN IBAITI",
+      "status": "ATIVA",
+      "valor": 38.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981580173",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 38.2
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981632351",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
+      "cpf": "",
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 39.24
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981860085",
+      "chapaCpf": "",
+      "nome": "MARIA JUCIMARA DE FREITAS",
+      "cpf": "46015851805",
+      "codCdc": "2130",
+      "cdc": "SSMA SP3",
+      "status": "ATIVA",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
       "linha": "15981632368",
       "chapaCpf": "EM ESTOQUE",
       "nome": "EM ESTOQUE",
@@ -24665,6 +25073,18 @@ window.DADOS_TELEFONIA = {
       "codCdc": "13",
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
+      "valor": 35.0
+    },
+    {
+      "competencia": "2026-10",
+      "operadora": "TIM",
+      "linha": "15981860103",
+      "chapaCpf": "",
+      "nome": "TA03L37",
+      "cpf": "",
+      "codCdc": "35001",
+      "cdc": "C23 - TRES LAGOAS IRRIG MEC",
+      "status": "VERIFICAR",
       "valor": 35.0
     },
     {
@@ -24706,18 +25126,6 @@ window.DADOS_TELEFONIA = {
     {
       "competencia": "2026-10",
       "operadora": "TIM",
-      "linha": "15981632365",
-      "chapaCpf": "010211469",
-      "nome": "RODRIGO FERNANDO DE QUEIROZ",
-      "cpf": "",
-      "codCdc": "42501",
-      "cdc": "C02 - BRACELL CBO",
-      "status": "ATIVA",
-      "valor": 39.24
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
       "linha": "15981860094",
       "chapaCpf": "EM ESTOQUE",
       "nome": "EM ESTOQUE",
@@ -24726,414 +25134,6 @@ window.DADOS_TELEFONIA = {
       "cdc": "DIRETORIA E AUDITORIA",
       "status": "ESTOQUE",
       "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860101",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981632376",
-      "chapaCpf": "701000166",
-      "nome": "EVERSON DOS SANTOS DIONIZIO",
-      "cpf": "",
-      "codCdc": "51201",
-      "cdc": "C12 - KLABIN IBAITI",
-      "status": "ATIVA",
-      "valor": 39.24
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860113",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981700294",
-      "chapaCpf": "701003025",
-      "nome": "GESSICA ROBERTA DE LIMA",
-      "cpf": "",
-      "codCdc": "52400",
-      "cdc": "GESTAO OP JAGUARIAIVA",
-      "status": "ATIVA",
-      "valor": 38.02
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981700305",
-      "chapaCpf": "",
-      "nome": "ANDRESSA SOUZA SALUSTIANO",
-      "cpf": "06994071928",
-      "codCdc": "14",
-      "cdc": "FINANCAS",
-      "status": "ATIVA",
-      "valor": 38.02
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981700314",
-      "chapaCpf": "",
-      "nome": "ARLINDO LUCAS CAMARGO",
-      "cpf": "23461488810",
-      "codCdc": "41300",
-      "cdc": "GESTAO OP SUZANO LPTA",
-      "status": "ATIVA",
-      "valor": 38.02
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860121",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860124",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981710657",
-      "chapaCpf": "701002450",
-      "nome": "TAYNARA TAMIE AOYAGUI",
-      "cpf": "09509834971",
-      "codCdc": "12",
-      "cdc": "SUPRIMENTOS E FROTAS",
-      "status": "ATIVA",
-      "valor": 37.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860125",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860128",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860130",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981910045",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 36.5
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981910171",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 32.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981910186",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 32.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981840291",
-      "chapaCpf": "-",
-      "nome": "EM ESTOQUE",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 38.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981470367",
-      "chapaCpf": "EM ESTOQUE",
-      "nome": "EM ESTOQUE - manter",
-      "cpf": "",
-      "codCdc": "13",
-      "cdc": "DIRETORIA E AUDITORIA",
-      "status": "ESTOQUE",
-      "valor": 32.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981820461",
-      "chapaCpf": "701003613",
-      "nome": "EDILAINE SILVA DO PARAIZO",
-      "cpf": "",
-      "codCdc": "51200",
-      "cdc": "GESTAO OP IBAITI",
-      "status": "ATIVA",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981820464",
-      "chapaCpf": "",
-      "nome": "Ana Maria Favoretto",
-      "cpf": "",
-      "codCdc": "10",
-      "cdc": "RECURSOS HUMANOS",
-      "status": "VERIFICAR",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15996465094",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981840257",
-      "chapaCpf": "",
-      "nome": "VINICIUS PLIXO CORREA",
-      "cpf": "38219223898",
-      "codCdc": "51200",
-      "cdc": "GESTAO OP IBAITI",
-      "status": "ATIVA",
-      "valor": 38.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981840258",
-      "chapaCpf": "",
-      "nome": "ISAEL PINTO DE FRANCA",
-      "cpf": "32918599875",
-      "codCdc": "52301",
-      "cdc": "C16 - KLABIN ITAPIRAPUA",
-      "status": "ATIVA",
-      "valor": 38.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15996664064",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981840296",
-      "chapaCpf": "",
-      "nome": "LEANDRO DE AZEVEDO VIEIRA",
-      "cpf": "08225814932",
-      "codCdc": "51201",
-      "cdc": "C12 - KLABIN IBAITI",
-      "status": "ATIVA",
-      "valor": 38.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15996794273",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15997028413",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860085",
-      "chapaCpf": "",
-      "nome": "MARIA JUCIMARA DE FREITAS",
-      "cpf": "46015851805",
-      "codCdc": "2130",
-      "cdc": "SSMA SP3",
-      "status": "ATIVA",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15997100579",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15997320135",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "TIM",
-      "linha": "15981860103",
-      "chapaCpf": "",
-      "nome": "TA03L37",
-      "cpf": "",
-      "codCdc": "35001",
-      "cdc": "C23 - TRES LAGOAS IRRIG MEC",
-      "status": "VERIFICAR",
-      "valor": 35.0
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15997339049",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15997628102",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15997845208",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
-    },
-    {
-      "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15997881005",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
-      "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
     },
     {
       "competencia": "2026-10",
@@ -25161,27 +25161,27 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15997972661",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981860101",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998201339",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981860113",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
@@ -25233,27 +25233,27 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998339691",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981860121",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998361119",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981860124",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
@@ -25269,15 +25269,15 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998374765",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981860125",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 49.13
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
@@ -25305,15 +25305,15 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998415981",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981860128",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
@@ -25341,15 +25341,15 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998471357",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981860130",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 35.0
     },
     {
       "competencia": "2026-10",
@@ -25365,15 +25365,15 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998578541",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981910045",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 36.5
     },
     {
       "competencia": "2026-10",
@@ -25389,27 +25389,27 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "15998590627",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981910171",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 39.59
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 32.0
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "67998256164",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981910186",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 60.04
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 32.0
     },
     {
       "competencia": "2026-10",
@@ -25485,15 +25485,15 @@ window.DADOS_TELEFONIA = {
     },
     {
       "competencia": "2026-10",
-      "operadora": "VIVO",
-      "linha": "67999572782",
-      "chapaCpf": "",
-      "nome": "NOVA MUTUM",
+      "operadora": "TIM",
+      "linha": "15981470367",
+      "chapaCpf": "EM ESTOQUE",
+      "nome": "EM ESTOQUE - manter",
       "cpf": "",
-      "codCdc": "34201",
-      "cdc": "C21 - INPASA NOVA MUTUM",
-      "status": "VERIFICAR",
-      "valor": 54.63
+      "codCdc": "13",
+      "cdc": "DIRETORIA E AUDITORIA",
+      "status": "ESTOQUE",
+      "valor": 32.0
     }
   ],
   "aparelhos": [
@@ -26911,7 +26911,7 @@ window.DADOS_TELEFONIA = {
       "patrimonio": "SEM PATRIMONIO",
       "serie": "ZF52465942",
       "imei": "354936857207812",
-      "status": "ATIVA"
+      "status": "DESLIGADO"
     },
     {
       "modelo": "MOTO G22",
@@ -27559,7 +27559,7 @@ window.DADOS_TELEFONIA = {
       "patrimonio": "SEM PATRIMONIO",
       "serie": "ZF52475NC5",
       "imei": "354547676743059",
-      "status": "ATIVA"
+      "status": "DESLIGADO"
     },
     {
       "modelo": "MOTO G42",
@@ -28951,7 +28951,7 @@ window.DADOS_TELEFONIA = {
       "patrimonio": "SEM PATRIMONIO",
       "serie": "RQCX200032N",
       "imei": "358443607464526",
-      "status": "VERIFICAR"
+      "status": "ATIVA"
     },
     {
       "modelo": "SAMSUNG A15",
@@ -30715,7 +30715,7 @@ window.DADOS_TELEFONIA = {
       "patrimonio": "SEM PATRIMONIO",
       "serie": "RQCX704KDAR",
       "imei": "354173241932794",
-      "status": "ATIVA"
+      "status": "DESLIGADO"
     },
     {
       "modelo": "Samsung A15",
@@ -34131,7 +34131,7 @@ window.DADOS_TELEFONIA = {
       "codCdc": "41601",
       "cdc": "C03 - EUCATEX ITATINGA",
       "chapa": "",
-      "nome": "CLEITON ALVES DA SILVA",
+      "nome": "Leonardo Felipe Saraiva de Melo",
       "patrimonio": "SEM PATRIMONIO",
       "serie": "ZF525MRSL3",
       "imei": "355722597312974",
@@ -34155,11 +34155,11 @@ window.DADOS_TELEFONIA = {
       "codCdc": "41601",
       "cdc": "C03 - EUCATEX ITATINGA",
       "chapa": "",
-      "nome": "MARCOS PAULO DE FREITAS GOMES",
+      "nome": "Jorge Vitor de Souza Wernech",
       "patrimonio": "SEM PATRIMONIO",
       "serie": "ZF525MR6Q4",
       "imei": "355722597322353",
-      "status": "DESLIGADO"
+      "status": "ATIVA"
     },
     {
       "modelo": "SEM MODELO",
@@ -34167,7 +34167,7 @@ window.DADOS_TELEFONIA = {
       "codCdc": "41601",
       "cdc": "C03 - EUCATEX ITATINGA",
       "chapa": "",
-      "nome": "LUIS ANTONIO CASTILLO PACHECO",
+      "nome": "Fernando Bueno de Oliveira",
       "patrimonio": "SEM PATRIMONIO",
       "serie": "ZF525MR6GN",
       "imei": "355722597322676",

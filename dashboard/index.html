@@ -17,9 +17,6 @@
       <p class="timestamp" id="timestampDashboard">Carregando...</p>
     </div>
     <div class="header-actions">
-      <button class="btn-action active" id="btnLinhas" onclick="mostrarSecao('linhas')"><i class="fa-solid fa-phone"></i> Linhas</button>
-      <button class="btn-action" id="btnAparelhos" onclick="mostrarSecao('aparelhos')"><i class="fa-solid fa-mobile-screen-button"></i> Aparelhos</button>
-      <button class="btn-action" id="btnParcelamentos" onclick="mostrarSecao('parcelamentos')"><i class="fa-solid fa-file-invoice-dollar"></i> Parcelamentos</button>
       <button class="btn-action theme-toggle" id="btnTema" type="button" onclick="alternarTema()" aria-pressed="false" title="Ativar modo escuro"><i class="fa-solid fa-moon"></i> <span>Modo escuro</span></button>
     </div>
   </header>
@@ -32,7 +29,18 @@
 
   <div id="avisoQualidade" class="aviso aviso-qualidade" style="display:none"></div>
 
-  <section class="competencia-bar">
+  <!-- Navegação entre áreas: não altera os dados, apenas muda a visão exibida. -->
+  <nav class="area-nav" aria-label="Áreas do dashboard">
+    <div class="area-nav-title"><span>ÁREA DE ANÁLISE</span><small>Escolha o que deseja consultar</small></div>
+    <div class="area-nav-actions">
+      <button class="btn-action active" id="btnLinhas" onclick="mostrarSecao('linhas')"><i class="fa-solid fa-phone"></i> Linhas</button>
+      <button class="btn-action" id="btnAparelhos" onclick="mostrarSecao('aparelhos')"><i class="fa-solid fa-mobile-screen-button"></i> Aparelhos</button>
+      <button class="btn-action" id="btnParcelamentos" onclick="mostrarSecao('parcelamentos')"><i class="fa-solid fa-file-invoice-dollar"></i> Parcelamentos</button>
+    </div>
+  </nav>
+
+  <section class="competencia-bar" aria-label="Filtro geral de competência">
+    <div class="filtro-heading"><i class="fa-solid fa-filter"></i><div><strong>Filtro geral</strong><span>Define o período de todos os indicadores</span></div></div>
     <div class="campo competencia-campo">
       <label for="filtroCompetencia">Competência do fechamento</label>
       <select id="filtroCompetencia"></select>
@@ -43,7 +51,12 @@
     </div>
   </section>
 
-  <section class="cards cards-financeiro">
+  <section class="resumo-financeiro" aria-labelledby="tituloResumoFinanceiro">
+    <div class="section-heading">
+      <div><span class="eyebrow">VISÃO GERAL</span><h2 id="tituloResumoFinanceiro">Resumo financeiro</h2></div>
+      <p>Valores da competência selecionada</p>
+    </div>
+    <div class="cards cards-financeiro">
     <div class="card financeiro">
       <div class="card-top"><span class="card-label">Custo das linhas</span><span id="badgeCustoLinhas" class="trend-badge neutral">—</span></div>
       <div class="card-qtd card-qtd-moeda" id="custoLinhas">R$ 0,00</div>
@@ -57,18 +70,20 @@
     <div class="card financeiro consolidado">
       <div class="card-top"><span class="card-label">Custo consolidado</span><span id="badgeConsolidado" class="trend-badge neutral">—</span></div>
       <div class="card-qtd card-qtd-moeda" id="custoConsolidado">R$ 0,00</div>
-      <div class="card-subtext" id="subConsolidado">Linhas + aparelhos</div>
+      <div class="card-subtext" id="subConsolidado">Linhas + parcelas</div>
     </div>
     <div class="card financeiro termo">
       <div class="card-top"><span class="card-label">Termos pendentes</span><span id="badgeTermosPendentes" class="trend-badge neutral">—</span></div>
       <div class="card-qtd" id="qtdTermosPendentes">0</div>
       <div class="card-subtext" id="subTermosPendentes">Não ou sem preenchimento</div>
     </div>
+    </div>
   </section>
 
   <main id="secaoLinhas">
-  <!-- Filtros -->
+  <!-- Filtros específicos da consulta de linhas -->
   <div class="filtros-wrapper">
+    <div class="filtros-heading"><i class="fa-solid fa-sliders"></i><div><strong>Filtros das linhas</strong><span>Refine a lista e os indicadores abaixo</span></div></div>
     <div class="campo">
       <label for="filtroOperadora">Operadora</label>
       <select id="filtroOperadora">
@@ -339,6 +354,7 @@
       <button class="card verificar" id="cardTermoPendente" data-termo-parcela="PENDENTE" type="button" title="Filtrar termos pendentes"><span class="card-top"><span class="card-label">Termos pendentes</span><span id="badgeTermosNao" class="trend-badge neutral">—</span></span><span class="card-qtd" id="qtdTermosNao">0</span><span class="card-subtext">Não ou em branco</span></button>
     </div>
     <div class="filtros-wrapper">
+      <div class="filtros-heading"><i class="fa-solid fa-sliders"></i><div><strong>Filtros dos parcelamentos</strong><span>Refine os registros exibidos abaixo</span></div></div>
       <div class="campo"><label for="filtroStatusParcela">Status</label><select id="filtroStatusParcela"><option value="TODOS">Todos</option><option value="PAGANDO">Pagando</option><option value="PAGO">Pago</option></select></div>
       <div class="campo"><label for="filtroTermoParcela">Termo</label><select id="filtroTermoParcela"><option value="TODOS">Todos</option><option value="SIM">Sim</option><option value="NAO">Não</option><option value="PENDENTE">Pendente / vazio</option></select></div>
       <div class="campo"><label for="filtroCdcParcela">Centro de Custo</label><select id="filtroCdcParcela"><option value="TODOS">Todos os Centros de Custo</option></select></div>

@@ -148,10 +148,31 @@ header {
 .aviso-qualidade div { flex: 1; }
 
 /* ── Competência e resumo financeiro ── */
+.area-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.area-nav-title, .filtros-heading, .filtro-heading { display: flex; align-items: center; gap: 10px; }
+.area-nav-title { flex-direction: column; align-items: flex-start; gap: 1px; }
+.area-nav-title span, .eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  color: var(--primary);
+}
+.area-nav-title small { color: var(--text-muted); font-size: 12px; }
+.area-nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .competencia-bar {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 18px;
   padding: 14px 16px;
   margin-bottom: 16px;
@@ -160,10 +181,18 @@ header {
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
 }
+.filtro-heading { padding-right: 12px; border-right: 1px solid var(--border); }
+.filtro-heading i, .filtros-heading i { color: var(--primary); font-size: 15px; }
+.filtro-heading strong, .filtros-heading strong { display: block; font-size: 12px; color: var(--text); }
+.filtro-heading span, .filtros-heading span { display: block; color: var(--text-muted); font-size: 11px; }
 .competencia-campo { max-width: 320px; }
 .competencia-contexto { display: flex; flex-direction: column; align-items: flex-end; color: var(--text-muted); font-size: 12px; }
 .competencia-contexto strong { color: var(--primary); font-size: 15px; }
 .cards-financeiro { grid-template-columns: repeat(4, minmax(210px, 1fr)); }
+.resumo-financeiro { margin-bottom: 18px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 2px 9px; }
+.section-heading h2 { font-size: 16px; line-height: 1.2; color: var(--text); }
+.section-heading p { color: var(--text-muted); font-size: 12px; }
 .card.financeiro { cursor: default; border-top: 4px solid var(--primary); }
 .card.financeiro:hover { transform: none; }
 .card.financeiro.parcelas { border-top-color: #8b5cf6; }
@@ -183,6 +212,12 @@ header {
   gap: 12px;
   align-items: flex-end;
   flex-wrap: wrap;
+}
+.filtros-heading {
+  min-width: 185px;
+  padding-right: 14px;
+  border-right: 1px solid var(--border);
+  align-self: stretch;
 }
 .campo { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 200px; }
 .campo label {
@@ -537,6 +572,12 @@ tfoot td {
   .total-right { display: none; }
   .total-valor { font-size: 20px; }
   .cards-financeiro { grid-template-columns: 1fr 1fr; }
+  .area-nav { align-items: stretch; flex-direction: column; }
+  .area-nav-actions { width: 100%; }
+  .area-nav-actions .btn-action { flex: 1; justify-content: center; }
   .competencia-bar { align-items: stretch; flex-direction: column; }
+  .filtro-heading, .filtros-heading { border-right: 0; border-bottom: 1px solid var(--border); padding: 0 0 10px; }
+  .filtros-heading { min-width: 100%; align-self: auto; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
   .competencia-contexto { align-items: flex-start; }
 }
