@@ -152,49 +152,78 @@ def atualizar_resumo(caminho, arquivos, gerado_em, pasta_saida):
 
 def separar(telefonia, contatos, pasta_saida, resumo):
     wb = load_workbook(telefonia, data_only=False)
-    if ABA_ORIGEM not in wb.sheetnames:
-        raise ValueError(f"A aba '{ABA_ORIGEM}' não foi encontrada em {telefonia}")
+    # Passada de valores para leitura de Status/CDC: evita que fórmulas do
+    # Excel vazem como nomes de arquivo (ex.: FormulaArrayObject).
+    wb_valores = load_workbook(telefonia, read_only=True, data_only=True)
+    try:
+        if ABA_ORIGEM not in wb.sheetnames:
+            raise ValueError(f"A aba '{ABA_ORIGEM}' não foi encontrada em {telefonia}")
 
-    ws = wb[ABA_ORIGEM]
-    cab = mapa_cabecalhos(ws)
-    col_status = cab.get("STATUS")
-    col_cod_cdc = cab.get("COD CDC")
-    col_cdc = cab.get("CDC")
-    responsaveis = carregar_responsaveis(contatos)
-    if not all((col_status, col_cod_cdc, col_cdc)):
-        raise ValueError("As colunas Status, Cod CDC e CDC são obrigatórias.")
+        ws = wb[ABA_ORIGEM]
+        ws_valores = wb_valores[ABA_ORIGEM]
+        linhas_valores = list(ws_valores.iter_rows(min_row=1, values_only=True))
+        cab = mapa_cabecalhos(ws)
+        col_status = cab.get("STATUS")
+        col_cod_cdc = cab.get("COD CDC")
+        col_cdc = cab.get("CDC")
+        responsaveis = carregar_responsaveis(contatos)
+        if not all((col_status, col_cod_cdc, col_cdc)):
+            raise ValueError("As colunas Status, Cod CDC e CDC são obrigatórias.")
 
-    grupos = defaultdict(list)
-    nomes_cdc = defaultdict(list)
-    for linha in range(2, ws.max_row + 1):
-        if normalizar(ws.cell(linha, col_status).value) != STATUS_ALVO:
-            continue
-        cod_cdc = ws.cell(linha, col_cod_cdc).value
-        cdc = ws.cell(linha, col_cdc).value
-        chave = str(cod_cdc).strip() if cod_cdc not in (None, "") else "SEM_COD_CDC"
-        grupos[chave].append(linha)
-        nomes_cdc[chave].append(
-            str(cdc).strip() if cdc not in (None, "") else "SEM_CENTRO_DE_CUSTO"
-        )
+        # A coluna CDC da aba Planos costuma ser fórmula sem cache: resolve o
+        # nome pela aba de referência CDC (codigo -> nome).
+        centros_custo = {}
+        if "CDC" in wb_valores.sheetnames:
+            ws_cdc = wb_valores["CDC"]
+            cab_cdc = {
+                normalizar(ws_cdc.cell(1, coluna).value): coluna
+                for coluna in range(1, ws_cdc.max_column + 1)
+                if ws_cdc.cell(1, coluna).value is not None
+            }
+            col_codigo_cdc = cab_cdc.get("CODCCUSTO")
+            col_nome_cdc = cab_cdc.get("NOME")
+            if col_codigo_cdc and col_nome_cdc:
+                for valores_cdc in ws_cdc.iter_rows(min_row=2, values_only=True):
+                    codigo = str(valores_cdc[col_codigo_cdc - 1]).strip() if col_codigo_cdc <= len(valores_cdc) and valores_cdc[col_codigo_cdc - 1] is not None else ""
+                    nome_cdc = str(valores_cdc[col_nome_cdc - 1]).strip() if col_nome_cdc <= len(valores_cdc) and valores_cdc[col_nome_cdc - 1] is not None else ""
+                    if codigo and nome_cdc:
+                        centros_custo[codigo] = nome_cdc
 
-    pasta_saida.mkdir(parents=True, exist_ok=True)
-    for antigo in pasta_saida.rglob("VERIFICAR_*.xlsx"):
-        antigo.unlink()
+        grupos = defaultdict(list)
+        nomes_cdc = defaultdict(list)
+        for linha in range(2, ws.max_row + 1):
+            valores = linhas_valores[linha - 1] if linha - 1 < len(linhas_valores) else ()
+            if normalizar(valores[col_status - 1] if col_status <= len(valores) else None) != STATUS_ALVO:
+                continue
+            cod_cdc = valores[col_cod_cdc - 1] if col_cod_cdc <= len(valores) else None
+            cdc = valores[col_cdc - 1] if col_cdc <= len(valores) else None
+            chave = str(cod_cdc).strip() if cod_cdc not in (None, "") else "SEM_COD_CDC"
+            grupos[chave].append(linha)
+            nomes_cdc[chave].append(
+                str(cdc).strip() if cdc not in (None, "")
+                else centros_custo.get(chave, "SEM_CENTRO_DE_CUSTO")
+            )
 
-    arquivos = []
-    for cod_cdc, linhas in sorted(grupos.items(), key=lambda item: item[0]):
-        cdc = Counter(nomes_cdc[cod_cdc]).most_common(1)[0][0]
-        responsavel = responsaveis.get(cod_cdc, "SEM_RESPONSAVEL")
-        pasta_responsavel = pasta_saida / nome_seguro(responsavel)
-        pasta_responsavel.mkdir(parents=True, exist_ok=True)
-        nome = f"VERIFICAR_{nome_seguro(cod_cdc, 20)}_{nome_seguro(cdc)}.xlsx"
-        caminho = pasta_responsavel / nome
-        gerar_arquivo(ws, linhas, caminho)
-        arquivos.append((caminho, len(linhas)))
+        pasta_saida.mkdir(parents=True, exist_ok=True)
+        for antigo in pasta_saida.rglob("VERIFICAR_*.xlsx"):
+            antigo.unlink()
 
-    wb.close()
-    gerado_em = datetime.now()
-    atualizar_resumo(resumo, arquivos, gerado_em, pasta_saida)
+        arquivos = []
+        for cod_cdc, linhas in sorted(grupos.items(), key=lambda item: item[0]):
+            cdc = Counter(nomes_cdc[cod_cdc]).most_common(1)[0][0]
+            responsavel = responsaveis.get(cod_cdc, "SEM_RESPONSAVEL")
+            pasta_responsavel = pasta_saida / nome_seguro(responsavel)
+            pasta_responsavel.mkdir(parents=True, exist_ok=True)
+            nome = f"VERIFICAR_{nome_seguro(cod_cdc, 20)}_{nome_seguro(cdc)}.xlsx"
+            caminho = pasta_responsavel / nome
+            gerar_arquivo(ws, linhas, caminho)
+            arquivos.append((caminho, len(linhas)))
+
+        gerado_em = datetime.now()
+        atualizar_resumo(resumo, arquivos, gerado_em, pasta_saida)
+    finally:
+        wb.close()
+        wb_valores.close()
     print(f"Pasta de saída: {pasta_saida.name}")
     print(f"Resumo atualizado: {resumo.name}")
     print(f"Arquivos gerados: {len(arquivos)}")

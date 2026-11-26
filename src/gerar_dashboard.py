@@ -24,8 +24,8 @@ ARQUIVO_PADRAO = PASTA_PROJETO / "data" / "saidas" / "telefonia-neo.xlsx"
 SAIDAS_DIR = PASTA_PROJETO / "data" / "saidas"
 DASHBOARD_DIR = PASTA_PROJETO / "dashboard"
 DADOS_DIR = DASHBOARD_DIR / "dados"
-DADOS_JS_PADRAO = DADOS_DIR / "dados_dashboard.js"
 DADOS_JSON_PADRAO = DADOS_DIR / "dados_dashboard.json"
+HTML_PUBLICADO = DASHBOARD_DIR / "controle_linhas.html"
 HISTORICO_PATH = DADOS_DIR / "historico_dashboard.json"
 STATUS_EXIBIDOS = {"ATIVA", "ESTOQUE", "DESLIGADO", "VERIFICAR"}
 # A aba APARELHOS é a base completa; os cabeçalhos podem estar na linha 1 ou 2.
@@ -144,7 +144,7 @@ def indice_colunas(ws, linha_cabecalho: int = 1) -> dict[str, int]:
 # Garante que a aba "Planos" tenha as colunas mínimas necessárias.
 def localizar_colunas(ws) -> dict[str, int]:
     indices = indice_colunas(ws)
-    obrigatorias = {"EMPRESA", "LINHA", "CHAPA/CPF", "NOME", "CPF", "COD CDC", "CDC", "STATUS", "DT FECHAMENTO"}
+    obrigatorias = {"EMPRESA", "LINHA", "CHAPA", "NOME", "CPF", "COD CDC", "CDC", "STATUS", "DT FECHAMENTO"}
     ausentes = obrigatorias - indices.keys()
     if ausentes:
         raise ValueError("Colunas ausentes na aba Planos: " + ", ".join(sorted(ausentes)))
@@ -199,7 +199,7 @@ def carregar_dados(arquivo: Path) -> list[dict[str, object]]:
                 "competencia": competencia,
                 "operadora": empresa if empresa in {"VIVO", "TIM"} else "OUTRAS",
                 "linha": texto(valores[colunas["LINHA"] - 1]),
-                "chapaCpf": texto(valores[colunas["CHAPA/CPF"] - 1]),
+                "chapaCpf": texto(valores[colunas["CHAPA"] - 1]),
                 "nome": texto(valores[colunas["NOME"] - 1]),
                 "cpf": texto(valores[colunas["CPF"] - 1]),
                 "codCdc": texto(valores[colunas["COD CDC"] - 1]) or "SEM CODIGO",
@@ -466,22 +466,21 @@ def processar_historico(dados: list[dict[str, object]], gerado_em: datetime) -> 
 
 
 # ============================================================
-# 6. EXPORTAÇÃO DOS ARQUIVOS DO DASHBOARD
+# 6. EXPORTAÇÃO DOS DADOS E DO HTML SELF-CONTAINED
 # ============================================================
-# Gera os arquivos finais em JSON e JS para o dashboard consumir.
-def exportar_dados(
+# Um único payload JSON alimenta o dashboard. O arquivo publicado para o
+# Fluig embute HTML + CSS + JS + payload em um só arquivo, sem dependências
+# externas.
+def construir_payload(
     dados: list[dict[str, object]],
     aparelhos: list[dict[str, str]],
     parcelamentos: list[dict[str, object]],
     validacoes: list[dict[str, str]],
     gerado_em: datetime,
-) -> None:
-    """Exporta os dados em formato .js (para abrir direto com duplo clique) e .json."""
-    DADOS_DIR.mkdir(parents=True, exist_ok=True)
-
+) -> dict[str, object]:
     competencias_linhas = sorted({str(item["competencia"]) for item in dados})
     competencias_parcelamentos = sorted({str(item["competencia"]) for item in parcelamentos})
-    payload = {
+    return {
         "gerado_em": gerado_em.strftime("%d/%m/%Y às %H:%M"),
         "total_registros": len(dados),
         "competencias": sorted(set(competencias_linhas) | set(competencias_parcelamentos)),
@@ -493,14 +492,97 @@ def exportar_dados(
         "parcelamentos": parcelamentos,
     }
 
-    json_str = json.dumps(payload, ensure_ascii=False, indent=2)
 
-    # Salva o arquivo principal em JSON.
-    DADOS_JSON_PADRAO.write_text(json_str, encoding="utf-8")
+def gerar_html_embutido(payload: dict[str, object]) -> Path:
+    """Atualiza controle_linhas.html in-place (CSS, JS e payload embutidos).
 
-    # Salva o arquivo JS para abrir a página sem problemas de CORS.
-    js_content = f"window.DADOS_TELEFONIA = {json_str};\n"
-    DADOS_JS_PADRAO.write_text(js_content, encoding="utf-8")
+    O arquivo é único e é ele mesmo o molde: os marcadores <!--CSS-CORE-->,
+    <!--JS-CORE--> e o bloco do payload delimitam o que é atualizado a cada
+    execução. Não há nenhuma referência externa (requisito do Fluig).
+    """
+    html = HTML_PUBLICADO.read_text(encoding="utf-8") if HTML_PUBLICADO.exists() else (DASHBOARD_DIR / "index.html").read_text(encoding="utf-8")
+    css = (DASHBOARD_DIR / "assets" / "style.css").read_text(encoding="utf-8")
+    js = (DASHBOARD_DIR / "assets" / "app.js").read_text(encoding="utf-8")
+
+    if "<!--CSS-CORE-->" in html:
+        html = re.sub(
+            r"<!--CSS-CORE-->\n<style>.*?</style>",
+            lambda m: "<!--CSS-CORE-->\n<style>\n" + css + "\n</style>",
+            html,
+            count=1,
+            flags=re.S,
+        )
+    else:
+        html = html.replace(
+            '<link rel="stylesheet" href="assets/style.css">',
+            "<!--CSS-CORE-->\n<style>\n" + css + "\n</style>",
+        )
+
+    if "<!--JS-CORE-->" in html:
+        html = re.sub(
+            r"<!--JS-CORE-->\n<script>.*?</script>",
+            lambda m: "<!--JS-CORE-->\n<script>\n" + js + "\n</script>",
+            html,
+            count=1,
+            flags=re.S,
+        )
+    else:
+        html = html.replace(
+            '<script src="assets/app.js"></script>',
+            "<!--JS-CORE-->\n<script>\n" + js + "\n</script>",
+        )
+
+    payload_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    # Impede que sequências dentro do JSON fechem o <script> prematurely.
+    payload_seguro = payload_json.replace("</", "<\\/")
+    bloco_payload = (
+        '<script type="application/json" id="dados-fluig">'
+        + payload_seguro
+        + "</script>"
+    )
+
+    if re.search(r'<script type="application/json" id="dados-fluig">', html):
+        html = re.sub(
+            r'<script type="application/json" id="dados-fluig">.*?</script>',
+            lambda m: bloco_payload,
+            html,
+            count=1,
+            flags=re.S,
+        )
+    else:
+        html = html.replace(
+            '<script src="dados/dados_dashboard.js"></script>',
+            bloco_payload,
+        )
+
+    html_sem_comentarios = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    restantes = [m for m in (
+        '<link', 'src="', 'https://',
+    ) if m in html_sem_comentarios]
+    if restantes:
+        raise ValueError(f"HTML publicado ainda referencia recursos externos: {restantes}")
+
+    HTML_PUBLICADO.write_text(html, encoding="utf-8")
+    return HTML_PUBLICADO
+
+
+def exportar_dados(
+    dados: list[dict[str, object]],
+    aparelhos: list[dict[str, str]],
+    parcelamentos: list[dict[str, object]],
+    validacoes: list[dict[str, str]],
+    gerado_em: datetime,
+) -> Path:
+    """Grava o JSON de auditoria e o HTML self-contained de publicação."""
+    DADOS_DIR.mkdir(parents=True, exist_ok=True)
+    payload = construir_payload(dados, aparelhos, parcelamentos, validacoes, gerado_em)
+
+    # Artefato de auditoria (mesmo payload, sem duplicar em .js)
+    DADOS_JSON_PADRAO.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return gerar_html_embutido(payload)
 
 
 # ============================================================
@@ -521,14 +603,12 @@ def main() -> None:
     aparelhos = carregar_aparelhos(args.telefonia)
     parcelamentos = carregar_parcelamentos(args.telefonia)
     validacoes = validar_dados(dados, parcelamentos)
-    exportar_dados(dados, aparelhos, parcelamentos, validacoes, momento_atual)
+    html_publicado = exportar_dados(dados, aparelhos, parcelamentos, validacoes, momento_atual)
 
     print("==================================================")
-    print("Base de dados do Dashboard atualizada com sucesso!")
-    # Caminhos relativos evitam falha de codificação em consoles Windows
-    # quando a pasta do usuário contém caracteres especiais.
-    print(f" • Arquivo JS:   {DADOS_JS_PADRAO.relative_to(PASTA_PROJETO)}")
-    print(f" • Arquivo JSON: {DADOS_JSON_PADRAO.relative_to(PASTA_PROJETO)}")
+    print("Dashboard atualizado com sucesso!")
+    print(f" • HTML publicado:  {html_publicado.relative_to(PASTA_PROJETO)} (self-contained)")
+    print(f" • JSON auditoria:  {DADOS_JSON_PADRAO.relative_to(PASTA_PROJETO)}")
     print(f" • Linhas carregadas: {len(dados)}")
     print(f" • Aparelhos carregados: {len(aparelhos)}")
     print(f" • Parcelamentos carregados: {len(parcelamentos)}")

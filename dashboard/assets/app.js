@@ -30,8 +30,8 @@ function aplicarTema(tema) {
   botao.setAttribute('aria-pressed', String(escuro));
   botao.title = escuro ? 'Ativar modo claro' : 'Ativar modo escuro';
   botao.innerHTML = escuro
-    ? '<i class="fa-solid fa-sun"></i> <span>Modo claro</span>'
-    : '<i class="fa-solid fa-moon"></i> <span>Modo escuro</span>';
+    ? '<span class="ic">◑</span> <span>Modo claro</span>'
+    : '<span class="ic">◐</span> <span>Modo escuro</span>';
 }
 
 function alternarTema() {
@@ -46,14 +46,23 @@ function alternarTema() {
 async function init() {
   const temaSalvo = localStorage.getItem('temaDashboardTelefonia');
   aplicarTema(temaSalvo || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  if (window.DADOS_TELEFONIA?.dados?.length) {
-    DADOS = window.DADOS_TELEFONIA.dados;
-    APARELHOS = window.DADOS_TELEFONIA.aparelhos || [];
-    PARCELAMENTOS = window.DADOS_TELEFONIA.parcelamentos || [];
-    VALIDACOES = window.DADOS_TELEFONIA.validacoes || [];
-    COMPETENCIAS = window.DADOS_TELEFONIA.competencias || [];
+  // Prioridade: payload embutido no HTML (versão publicada no Fluig);
+  // fallback: window.DADOS_TELEFONIA (dados/dados_dashboard.js local).
+  let base = null;
+  const payloadEmbutido = document.getElementById('dados-fluig');
+  if (payloadEmbutido?.textContent?.trim()) {
+    try { base = JSON.parse(payloadEmbutido.textContent); } catch (e) { base = null; }
+  }
+  if (!base && window.DADOS_TELEFONIA) base = window.DADOS_TELEFONIA;
+  if (!base && DADOS.length) base = { dados: DADOS, aparelhos: APARELHOS, parcelamentos: PARCELAMENTOS, validacoes: VALIDACOES, competencias: COMPETENCIAS, gerado_em: '' };
+  if (base?.dados?.length) {
+    DADOS = base.dados;
+    APARELHOS = base.aparelhos || [];
+    PARCELAMENTOS = base.parcelamentos || [];
+    VALIDACOES = base.validacoes || [];
+    COMPETENCIAS = base.competencias || [];
     document.getElementById('timestampDashboard').textContent =
-      'Aba Planos · Atualizado em ' + (window.DADOS_TELEFONIA.gerado_em || '—');
+      'Aba Planos · Atualizado em ' + (base.gerado_em || '—');
   } else {
     try {
       const r = await fetch('dados/dados_dashboard.json');
@@ -157,7 +166,7 @@ function renderizarAlertas() {
   const el = document.getElementById('avisoQualidade');
   if (!VALIDACOES.length) { el.style.display = 'none'; return; }
   el.style.display = 'flex';
-  el.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i><div><strong>Qualidade dos dados:</strong> ${VALIDACOES.map(v => esc(v.mensagem)).join(' · ')}</div>`;
+  el.innerHTML = `<span class="ic">⚠</span><div><strong>Qualidade dos dados:</strong> ${VALIDACOES.map(v => esc(v.mensagem)).join(' · ')}</div>`;
 }
 
 function preencherSelectCdc() {
@@ -241,11 +250,11 @@ async function copiarNumero(numero, botao) {
       auxiliar.remove();
     }
     botao.classList.add('copied');
-    botao.innerHTML = '<i class="fa-solid fa-check"></i>';
+    botao.innerHTML = '<span class="ic">✓</span>';
     botao.title = 'Número copiado';
     setTimeout(() => {
       botao.classList.remove('copied');
-      botao.innerHTML = '<i class="fa-regular fa-copy"></i>';
+      botao.innerHTML = '<span class="ic">⧉</span>';
       botao.title = 'Copiar número';
     }, 1200);
   } catch (e) {
@@ -321,35 +330,6 @@ function renderDeltaQuantidade(el, atual, anterior, competenciaAnt, disponivel=t
   el.className = 'trend-badge ' + (diff < 0 ? 'down' : diff > 0 ? 'up' : 'neutral');
   el.textContent = diff === 0 ? `0% vs. ${rotuloCompetencia(competenciaAnt)}` : `${diff < 0 ? '▼' : '▲'} ${Math.abs(pct).toFixed(1)}%`;
   el.title = `${Math.abs(diff).toLocaleString('pt-BR')} registro(s) ${diff < 0 ? 'a menos' : 'a mais'} vs. ${rotuloCompetencia(competenciaAnt)}`;
-}
-
-function renderizarResumoFinanceiro() {
-  const anterior = competenciaAnterior(competenciaSelecionada);
-  const linhas = DADOS.filter(d => d.competencia === competenciaSelecionada);
-  const linhasAnt = DADOS.filter(d => d.competencia === anterior);
-  const parcelas = PARCELAMENTOS.filter(p => p.competencia === competenciaSelecionada);
-  const parcelasAnt = PARCELAMENTOS.filter(p => p.competencia === anterior);
-  const pagando = parcelas.filter(p => p.status === 'PAGANDO');
-  const pagandoAnt = parcelasAnt.filter(p => p.status === 'PAGANDO');
-  const custoLinhas = linhas.reduce((s,d)=>s+(d.valor||0),0);
-  const custoLinhasAnt = linhasAnt.reduce((s,d)=>s+(d.valor||0),0);
-  const custoParcelas = pagando.reduce((s,p)=>s+(p.valorMensal||0),0);
-  const custoParcelasAnt = pagandoAnt.reduce((s,p)=>s+(p.valorMensal||0),0);
-  document.getElementById('custoLinhas').textContent = fmt(custoLinhas);
-  document.getElementById('custoParcelas').textContent = fmt(custoParcelas);
-  document.getElementById('custoConsolidado').textContent = fmt(custoLinhas + custoParcelas);
-  document.getElementById('subCustoParcelas').textContent = `${pagando.length} parcelamento(s) pagando`;
-  document.getElementById('qtdTermosPendentes').textContent = parcelas.filter(p => p.termo !== 'SIM').length.toLocaleString('pt-BR');
-  renderDelta(document.getElementById('badgeCustoLinhas'), custoLinhas, custoLinhasAnt, anterior, linhasAnt.length > 0);
-  renderDelta(document.getElementById('badgeCustoParcelas'), custoParcelas, custoParcelasAnt, anterior, parcelasAnt.length > 0);
-  renderDelta(document.getElementById('badgeConsolidado'), custoLinhas + custoParcelas, custoLinhasAnt + custoParcelasAnt, anterior, linhasAnt.length > 0 && parcelasAnt.length > 0);
-  renderDeltaQuantidade(
-    document.getElementById('badgeTermosPendentes'),
-    parcelas.filter(p => p.termo !== 'SIM').length,
-    parcelasAnt.filter(p => p.termo !== 'SIM').length,
-    anterior,
-    parcelasAnt.length > 0,
-  );
 }
 
 // ──────────────────────────────────────────
@@ -516,7 +496,7 @@ function atualizarDetalhe() {
   document.getElementById('tabelaDetalhes').innerHTML = itens.map(d => `
     <tr>
       <td>${esc(d.operadora)}</td>
-      <td><strong>${esc(d.linha)}</strong><button class="copy-number" data-numero="${esc(d.linha)}" title="Copiar número" aria-label="Copiar número ${esc(d.linha)}" onclick="copiarNumero(this.dataset.numero, this)"><i class="fa-regular fa-copy"></i></button></td>
+      <td><strong>${esc(d.linha)}</strong><button class="copy-number" data-numero="${esc(d.linha)}" title="Copiar número" aria-label="Copiar número ${esc(d.linha)}" onclick="copiarNumero(this.dataset.numero, this)"><span class="ic">⧉</span></button></td>
       <td>${esc(d.chapaCpf)}</td>
       <td>${esc(d.nome)}</td>
       <td>${esc(d.codCdc)}</td>
@@ -662,7 +642,6 @@ function limparFiltrosParcelamentos() {
 // ──────────────────────────────────────────
 function atualizarTudo() {
   const itens = obterFiltrados();
-  renderizarResumoFinanceiro();
   renderizarTotalizador(itens);
   renderizarCards(itens);
   renderizarGraficos(itens);
@@ -673,7 +652,7 @@ function atualizarTudo() {
 function mostrarSecao(secao) {
   const aparelhos = secao === 'aparelhos';
   const parcelamentos = secao === 'parcelamentos';
-  document.getElementById('secaoLinhas').hidden = aparelhos || parcelamentos;
+  document.getElementById('blocoLinhas').hidden = aparelhos || parcelamentos;
   document.getElementById('abaAparelhos').hidden = !aparelhos;
   document.getElementById('abaParcelamentos').hidden = !parcelamentos;
   document.getElementById('btnLinhas').classList.toggle('active', secao === 'linhas');

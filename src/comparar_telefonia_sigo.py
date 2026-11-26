@@ -231,24 +231,28 @@ def comparar_aparelhos(
     return resumo
 
 
-def preparar_copia(telefonia: Path, saida: Path, backup_dir: Path) -> Path:
-    """Cria a cópia de trabalho sem alterar a base principal."""
-    saida.parent.mkdir(parents=True, exist_ok=True)
+def preparar_copia(saida: Path, backup_dir: Path) -> Path | None:
+    """Preserva um backup da saida anterior antes de sobrescrever.
+
+    A planilha de origem é carregada direto em memória; a cópia física
+    intermediária foi eliminada -- o workbook editado é gravado uma única vez.
+    """
     backup = None
     if saida.exists():
         backup_dir.mkdir(parents=True, exist_ok=True)
         momento = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         backup = backup_dir / f"{saida.stem}_antes_da_comparacao_{momento}{saida.suffix}"
         shutil.copy2(saida, backup)
-    shutil.copy2(telefonia, saida)
     return backup
 
 
 def comparar(telefonia: Path, sigo: Path, saida: Path, backup_dir: Path, resultado: Path) -> None:
     # Desempacota os tres indices na nova ordem de prioridade: chapa, cpf, nome
     por_chapa, por_cpf, por_nome = carregar_sigo(sigo)
-    backup = preparar_copia(telefonia, saida, backup_dir)
-    wb = load_workbook(saida)
+    backup = preparar_copia(saida, backup_dir)
+    # Le a origem direto em memoria: sem copia intermediaria em disco.
+    wb = load_workbook(telefonia)
+    saida.parent.mkdir(parents=True, exist_ok=True)
     try:
         if ABA_PLANOS not in wb.sheetnames:
             raise ValueError("A aba 'Planos' nao foi encontrada.")
@@ -260,12 +264,12 @@ def comparar(telefonia: Path, sigo: Path, saida: Path, backup_dir: Path, resulta
         col_status = coluna(cab, ["status"], "Status")
         # Coluna Valor e opcional -- usada apenas para somar custo dos desligados
         col_valor  = cab.get(normalizar_nome("Valor"))
-        col_empresa = cab.get(normalizar_nome("Empresa")) # <-- ADICIONE ESTA LINHA
+        col_empresa = cab.get(normalizar_nome("Empresa"))
 
         total_verificado = 0
         encontrados_chapa = encontrados_cpf = encontrados_nome = 0
         desligados = verificar = frotas = ambiguos = 0
-        totais_operadora = defaultdict(lambda: defaultdict(float)) # <-- ADICIONE ESTA LINHA
+        totais_operadora: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
         custo_desligados = 0.0  # soma dos valores mensais das linhas DESLIGADO
 
         def obter_valor(num_linha: int) -> float:
@@ -346,7 +350,7 @@ def comparar(telefonia: Path, sigo: Path, saida: Path, backup_dir: Path, resulta
             elif registro["isactive"] is False:
                 ws.cell(linha, col_status).value = "DESLIGADO"
                 desligados += 1
-                custo_desligados += val_linha # <-- ADICIONE ESTA LINHA
+                custo_desligados += val_linha
                 totais_operadora[operadora]["DESLIGADO"] += val_linha
             else:
                 ws.cell(linha, col_status).value = "VERIFICAR"
@@ -373,8 +377,8 @@ def comparar(telefonia: Path, sigo: Path, saida: Path, backup_dir: Path, resulta
         f"CUSTO_DESLIGADOS={custo_desligados:.2f}\n",
         encoding="utf-8",
     )
-    print(f"Base principal preservada: {telefonia.name}")
-    print(f"Copia atualizada: {saida.name}")
+    print(f"Origem lida em memória: {telefonia.name}")
+    print(f"Base atualizada gravada: {saida.name}")
     print(f"Total verificado (inclui FROTA): {total_verificado}")
     print(f"Encontrados por chapa: {encontrados_chapa}")        # 1a prioridade
     print(f"Encontrados por CPF:   {encontrados_cpf}")          # 2a prioridade

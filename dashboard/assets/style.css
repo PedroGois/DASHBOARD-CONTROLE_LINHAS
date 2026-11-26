@@ -581,3 +581,208 @@ tfoot td {
   .section-heading { align-items: flex-start; flex-direction: column; }
   .competencia-contexto { align-items: flex-start; }
 }
+
+/* ============================================================
+   LAYOUT V2 - ESTILO POWER BI: SIDEBAR DE FILTROS + CENTRO DE DETALHES
+   Usa exclusivamente as variaveis de tema (--*), garantindo modo
+   claro e escuro consistentes.
+   ============================================================ */
+.container {
+  max-width: 1600px;
+  padding: 16px 20px 24px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.side-block {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.side-block-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.side-block-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+.side-block .campo { margin-bottom: 10px; }
+.side-block .campo label { font-size: 0.78rem; }
+.side-block select,
+.side-block input[type="text"] { width: 100%; }
+
+/* Filtro de centro de custo em destaque (uso principal do painel) */
+.campo.campo-destaque select {
+  border-width: 2px;
+  border-color: var(--primary);
+  font-weight: 600;
+  height: 42px;
+}
+.campo.campo-destaque label { color: var(--primary); }
+.dica-uso {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.btn-limpar-full { width: 100%; justify-content: center; margin-top: 2px; }
+
+.competencia-contexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  font-size: 0.8rem;
+}
+.competencia-contexto strong { color: var(--primary); }
+
+/* Cards laterais compactos em coluna unica */
+.cards.cards-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.cards-lateral .card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  min-height: 0;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.cards-lateral .card .card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.cards-lateral .card .card-label { font-size: 0.75rem; }
+.cards-lateral .card .card-qtd { font-size: 1.05rem; }
+.cards-lateral .card .card-valor { font-size: 0.8rem; }
+.cards-lateral .card .card-valor-destaque { font-size: 1rem; font-weight: 700; }
+.cards-lateral .card .card-subtext { font-size: 0.68rem; margin-top: 2px; }
+
+/* ---------- Area central ---------- */
+.conteudo { min-width: 0; }
+
+.area-nav-central {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+}
+.area-nav-central .area-nav-title { display: none; }
+
+.topbar { margin-bottom: 2px; }
+
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* Seletor de areas dentro da sidebar: botoes empilhados */
+.side-block .area-nav-central {
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 0;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  gap: 6px;
+}
+.side-block .area-nav-central .btn-action {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Cards de status das linhas: linha compacta no topo, mesmo estilo de
+   Aparelhos/Parcelamentos, porem um pouco menor. Filtram em tempo real. */
+.cards.cards-status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.cards-status .card {
+  padding: 10px 12px;
+  gap: 2px;
+}
+.cards-status .card .card-top {
+  margin-bottom: 2px;
+  gap: 6px;
+}
+.cards-status .card .card-qtd { font-size: 20px; }
+.cards-status .card .card-valor { font-size: 0.8rem; }
+
+/* Compactacao uniforme: aparelhos e parcelamentos com o mesmo tamanho de
+   cards das linhas -- visual simples, sem poluicao. */
+.cards-inventario,
+.cards-parcelamentos {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.cards-inventario .card,
+.cards-parcelamentos .card {
+  padding: 10px 12px;
+  gap: 2px;
+}
+.cards-inventario .card .card-qtd,
+.cards-parcelamentos .card .card-qtd { font-size: 20px; }
+.cards-inventario .card .card-valor { font-size: 0.8rem; }
+.cards-inventario .card .card-subtext { font-size: 0.68rem; margin-top: 2px; }
+.cards-inventario .card .card-label,
+.cards-parcelamentos .card .card-label { font-size: 0.72rem; }

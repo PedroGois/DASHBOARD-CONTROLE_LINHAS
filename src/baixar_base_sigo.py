@@ -1,6 +1,5 @@
 import argparse
 from pathlib import Path
-import getpass
 import json
 import os
 import shutil
@@ -52,12 +51,11 @@ def main():
     argparse.ArgumentParser(description="Baixa a base atual do SIGO.").parse_args()
     document = os.getenv("SIGO_DOCUMENT", "").strip()
     password = os.getenv("SIGO_PASSWORD", "")
-    if not document:
-        document = input("Documento de acesso ao SIGO: ").strip()
-    if not password:
-        password = getpass.getpass("Senha do SIGO: ")
+    # Modo headless: sem input(). Credenciais devem vir de config/.env.
     if not document or not password:
-        raise SystemExit("Documento e senha são obrigatórios.")
+        raise SystemExit(
+            "Credenciais do SIGO ausentes. Preencha SIGO_DOCUMENT e SIGO_PASSWORD em config/.env."
+        )
 
     endpoint = urlsplit(ENDPOINT_URL)
     auth_url = f"{endpoint.scheme}://{endpoint.netloc}/auth/login"

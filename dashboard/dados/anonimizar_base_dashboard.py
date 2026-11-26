@@ -7,18 +7,22 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
 
 
 SITUACOES_PUBLICAS = {"FROTA", "FAMILIA", "FORA SIGO"}
+CHAVES_LISTA = ("dados", "aparelhos", "parcelamentos")
 
 
 def novo(mapa: dict[str, str], original: object, rotulo: str) -> str | None:
     if original is None or str(original).strip() == "":
         return original
     chave = str(original).strip()
+    if chave.startswith(f"{rotulo} "):
+        return chave
     if chave not in mapa:
         mapa[chave] = f"{rotulo} Fictício {len(mapa) + 1:03d}"
     return mapa[chave]
@@ -49,15 +53,20 @@ def anonimizar_identificador(
     return novo(mapa, original, "Identificador Fictício")
 
 
-def anonimizar(dados: list[dict], aparelhos: list[dict]) -> None:
-    """Anonimiza linhas e aparelhos com os mesmos mapas de relacionamento."""
-    nomes: dict[str, str] = {}
-    linhas: dict[str, str] = {}
-    identificadores: dict[str, str] = {}
-    patrimonios: dict[str, str] = {}
-    series: dict[str, str] = {}
-    imeis: dict[str, str] = {}
-    centros: dict[tuple[str, str], int] = {}
+def anonimizar(base: dict, mapas: dict[str, dict]) -> None:
+    """Anonimiza todos os registros sem quebrar os vínculos entre as listas."""
+    dados = base["dados"]
+    aparelhos = base["aparelhos"]
+    parcelamentos = base["parcelamentos"]
+    nomes = mapas["nomes"]
+    linhas = mapas["linhas"]
+    identificadores = mapas["identificadores"]
+    patrimonios = mapas["patrimonios"]
+    series = mapas["series"]
+    imeis = mapas["imeis"]
+    contas = mapas["contas"]
+    empresas = mapas["empresas"]
+    centros = mapas["centros"]
 
     for registro in dados:
         registro["nome"] = novo(nomes, registro.get("nome"), "Pessoa")
@@ -79,9 +88,27 @@ def anonimizar(dados: list[dict], aparelhos: list[dict]) -> None:
         aparelho["imei"] = novo(imeis, aparelho.get("imei"), "IMEI Fictício")
         anonimizar_centro(aparelho, centros)
 
+    for parcelamento in parcelamentos:
+        parcelamento["nome"] = novo(nomes, parcelamento.get("nome"), "Pessoa")
+        parcelamento["linha"] = novo(linhas, parcelamento.get("linha"), "Linha")
+        parcelamento["chapa"] = anonimizar_identificador(
+            identificadores,
+            parcelamento.get("chapa"),
+        )
+        parcelamento["serie"] = novo(series, parcelamento.get("serie"), "Série Fictícia")
+        parcelamento["conta"] = novo(contas, parcelamento.get("conta"), "Conta Fictícia")
+        parcelamento["empresa"] = novo(empresas, parcelamento.get("empresa"), "Empresa Fictícia")
+        anonimizar_centro(parcelamento, centros)
 
-def salvar_com_backup(arquivo: Path, conteudo: str, sufixo: str) -> None:
-    backup = arquivo.with_name(f"{arquivo.stem}.backup-{sufixo}{arquivo.suffix}")
+
+def salvar_com_backup(
+    arquivo: Path,
+    conteudo: str,
+    sufixo: str,
+    pasta_backup: Path,
+) -> None:
+    pasta_backup.mkdir(parents=True, exist_ok=True)
+    backup = pasta_backup / f"{arquivo.stem}.backup-{sufixo}{arquivo.suffix}"
     shutil.copy2(arquivo, backup)
     arquivo.write_text(conteudo, encoding="utf-8", newline="\n")
     print(f"Backup: {backup.name}")
@@ -95,28 +122,85 @@ def main() -> None:
         type=Path,
         nargs="?",
         default=Path(__file__).resolve().parent,
-        help="Pasta que contém dados_dashboard.json e dados_dashboard.js",
+        help="Pasta que contém os dados do Dashboard",
     )
     args = parser.parse_args()
 
     json_path = args.pasta / "dados_dashboard.json"
+    data_json_path = args.pasta.parent / "data.json"
+    html_path = args.pasta.parent / "controle_linhas.html"
     js_path = args.pasta / "dados_dashboard.js"
-    if not json_path.is_file() or not js_path.is_file():
-        parser.error("A pasta precisa conter dados_dashboard.json e dados_dashboard.js.")
+    if not json_path.is_file():
+        parser.error(f"Arquivo não encontrado: {json_path}")
 
-    base = json.loads(json_path.read_text(encoding="utf-8"))
-    if not isinstance(base.get("dados"), list):
-        parser.error("O campo 'dados' não foi encontrado ou não é uma lista.")
+    json_paths = [json_path]
+    if data_json_path.is_file():
+        json_paths.append(data_json_path)
 
-    if not isinstance(base.get("aparelhos"), list):
-        parser.error("O campo 'aparelhos' não foi encontrado ou não é uma lista.")
+    bases = []
+    compactos = {}
+    for caminho in json_paths:
+        texto_original = caminho.read_text(encoding="utf-8")
+        compactos[caminho] = caminho == json_path or "\n" not in texto_original
+        base = json.loads(texto_original)
+        for chave in CHAVES_LISTA:
+            if not isinstance(base.get(chave), list):
+                parser.error(f"O campo '{chave}' não foi encontrado ou não é uma lista em {caminho}.")
+        bases.append((caminho, base))
 
-    anonimizar(base["dados"], base["aparelhos"])
-    texto_json = json.dumps(base, ensure_ascii=False, indent=2) + "\n"
-    texto_js = "window.DADOS_TELEFONIA = " + texto_json
+    mapas = {
+        "nomes": {},
+        "linhas": {},
+        "identificadores": {},
+        "patrimonios": {},
+        "series": {},
+        "imeis": {},
+        "contas": {},
+        "empresas": {},
+        "centros": {},
+    }
+    for _, base in bases:
+        anonimizar(base, mapas)
+
+    textos = {}
+    for caminho, base in bases:
+        if compactos[caminho]:
+            textos[caminho] = json.dumps(
+                base,
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+        else:
+            textos[caminho] = json.dumps(base, ensure_ascii=False, indent=2) + "\n"
+    base_principal = bases[0][1]
+    payload_html = json.dumps(base_principal, ensure_ascii=False, separators=(",", ":"))
+    html_original = None
+    if html_path.is_file():
+        html_original = html_path.read_text(encoding="utf-8")
+        marcador = r'<script type="application/json" id="dados-fluig">.*?</script>'
+        if not re.search(marcador, html_original, flags=re.DOTALL):
+            parser.error(f"Payload 'dados-fluig' não encontrado em {html_path}.")
+        html_atualizado = re.sub(
+            marcador,
+            lambda _: (
+                '<script type="application/json" id="dados-fluig">'
+                + payload_html.replace("</", "<\\/")
+                + "</script>"
+            ),
+            html_original,
+            count=1,
+            flags=re.DOTALL,
+        )
+
     sufixo = datetime.now().strftime("%Y%m%d-%H%M%S")
-    salvar_com_backup(json_path, texto_json, sufixo)
-    salvar_com_backup(js_path, texto_js, sufixo)
+    pasta_backup = args.pasta.parent.parent / "data" / "saidas" / "BACKUPS" / "dashboard"
+    for caminho, _ in bases:
+        salvar_com_backup(caminho, textos[caminho], sufixo, pasta_backup)
+    if html_original is not None:
+        salvar_com_backup(html_path, html_atualizado, sufixo, pasta_backup)
+    if js_path.is_file():
+        texto_js = "window.DADOS_TELEFONIA = " + textos[json_path]
+        salvar_com_backup(js_path, texto_js, sufixo, pasta_backup)
 
 
 if __name__ == "__main__":
